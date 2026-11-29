@@ -1,0 +1,388 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user profile and RBAC role assignment isolated per school.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "role": { "type": "string", "enum": ["admin", "guru", "wali_kelas", "siswa"] },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "staffRegistryId": { "type": "string", "maxLength": 180 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "assignedClassIds": { "type": "array", "description": "Class IDs assigned to Guru (max 30)" },
+        "assignedSubjectIds": { "type": "array", "description": "Subject IDs assigned to Guru (max 30)" },
+        "homeroomClassId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "schoolId", "createdAt", "updatedAt"]
+    },
+    "StaffRegistryEntry": {
+      "title": "StaffRegistryEntry",
+      "description": "Admin-approved staff and teacher allowlist controlling access to Masuk Staf (excluding bootstrapped admin).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 180, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "nip": { "type": "string", "maxLength": 50 },
+        "role": { "type": "string", "enum": ["admin", "guru", "wali_kelas"] },
+        "assignedClassIds": { "type": "array", "description": "Assigned class IDs (max 30)" },
+        "assignedSubjectIds": { "type": "array", "description": "Assigned subject IDs (max 30)" },
+        "homeroomClassId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Aktif", "Nonaktif"] },
+        "activatedUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "email", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "School": {
+      "title": "School",
+      "description": "School identity, headmaster details, and logo metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "npsn": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "district": { "type": "string", "maxLength": 120 },
+        "province": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "website": { "type": "string", "maxLength": 200 },
+        "principalName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "principalNip": { "type": "string", "maxLength": 50 },
+        "logoUrl": { "type": "string", "maxLength": 100000 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs for school isolation (max 50)" },
+        "staffEmails": { "type": "array", "description": "Registered staff emails for school access (max 50)" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "npsn", "principalName", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "AcademicYear": {
+      "title": "AcademicYear",
+      "description": "Academic year master record scoped to a school.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "name": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "name", "isActive", "createdAt", "updatedAt"]
+    },
+    "Semester": {
+      "title": "Semester",
+      "description": "Semester Ganjil or Genap tied to an academic year and school.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "academicYearId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "code": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "academicYearId", "name", "code", "isActive", "createdAt", "updatedAt"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "SMP class record (VII, VIII, IX) with assigned homeroom teacher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "academicYearId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "level": { "type": "string", "enum": ["VII", "VIII", "IX"] },
+        "homeroomTeacherId": { "type": "string", "maxLength": 128 },
+        "homeroomTeacherName": { "type": "string", "maxLength": 150 },
+        "homeroomTeacherNip": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "academicYearId", "name", "level", "createdAt", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Student master data for SMP grading and reporting.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "nisn": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "nis": { "type": "string", "maxLength": 30 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 60 },
+        "parentName": { "type": "string", "maxLength": 150 },
+        "studentEmail": { "type": "string", "maxLength": 180 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Aktif", "Lulus", "Pindah"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "nisn", "name", "gender", "classId", "status", "createdAt", "updatedAt"]
+    },
+    "SubjectRecord": {
+      "title": "SubjectRecord",
+      "description": "Subject master record scoped to a school.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "category": { "type": "string", "maxLength": 80 },
+        "kktp": { "type": "number" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "code", "name", "kktp", "createdAt", "updatedAt"]
+    },
+    "TeacherRecord": {
+      "title": "TeacherRecord",
+      "description": "Teacher assignment and access metadata per school.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "nip": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["admin", "guru", "wali_kelas"] },
+        "subjectIds": { "type": "array" },
+        "classIds": { "type": "array" },
+        "homeroomClassId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Aktif", "Cuti"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "nip", "name", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AssessmentItem": {
+      "title": "AssessmentItem",
+      "description": "Flexible assessment definition (unlimited Ulangan or Tugas) per class, subject, semester, and academic year.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "academicYearId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["ulangan", "tugas"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "order": { "type": "number" },
+        "date": { "type": "string", "maxLength": 30 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "academicYearId", "semesterId", "classId", "subjectId", "type", "title", "order", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "StudentScoreSheet": {
+      "title": "StudentScoreSheet",
+      "description": "Per-student, per-subject, per-semester score record storing Ulangan map, Tugas map, ASTS, and ASAS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 180, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "academicYearId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportCardId": { "type": "string", "maxLength": 180 },
+        "studentEmail": { "type": "string", "maxLength": 180 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "ulanganScores": { "type": "object" },
+        "tugasScores": { "type": "object" },
+        "asts": { "type": "number" },
+        "asas": { "type": "number" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "academicYearId", "semesterId", "classId", "subjectId", "studentId", "ulanganScores", "tugasScores", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "GradeSetting": {
+      "title": "GradeSetting",
+      "description": "Configurable weight formula for Ulangan, Tugas, ASTS, ASAS and KKTP per school.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "academicYearId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ulanganWeight": { "type": "number" },
+        "tugasWeight": { "type": "number" },
+        "astsWeight": { "type": "number" },
+        "asasWeight": { "type": "number" },
+        "kktp": { "type": "number" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "academicYearId", "semesterId", "ulanganWeight", "tugasWeight", "astsWeight", "asasWeight", "kktp", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "ReportCard": {
+      "title": "ReportCard",
+      "description": "Student report card metadata (attendance, homeroom notes, publication status).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 180, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "staffUids": { "type": "array", "description": "Authorized staff UIDs (max 50)" },
+        "academicYearId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentEmail": { "type": "string", "maxLength": 180 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "sickDays": { "type": "number" },
+        "permitDays": { "type": "number" },
+        "absentDays": { "type": "number" },
+        "homeroomNote": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["draft", "final"] },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "schoolOwnerUid", "academicYearId", "semesterId", "classId", "studentId", "sickDays", "permitDays", "absentDays", "homeroomNote", "status", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "PublicDashboardSummary": {
+      "title": "PublicDashboardSummary",
+      "description": "Sanitized non-PII public summary metrics for dashboard overview via limited anonymous read access.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "npsn": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "district": { "type": "string", "maxLength": 120 },
+        "province": { "type": "string", "maxLength": 120 },
+        "academicYearName": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "semesterName": { "type": "string", "maxLength": 20 },
+        "classCount": { "type": "number" },
+        "subjectCount": { "type": "number" },
+        "studentCount": { "type": "number" },
+        "assessmentCount": { "type": "number" },
+        "scoreSheetCount": { "type": "number" },
+        "reportFinalizedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "schoolId",
+        "schoolOwnerUid",
+        "schoolName",
+        "npsn",
+        "academicYearName",
+        "semesterName",
+        "classCount",
+        "subjectCount",
+        "studentCount",
+        "assessmentCount",
+        "scoreSheetCount",
+        "reportFinalizedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Authenticated user accounts and role-based school permissions."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "School identity, principal metadata, and kop surat logo."
+    },
+    "/academicYears/{yearId}": {
+      "schema": { "$ref": "#/entities/AcademicYear" },
+      "description": "Academic years isolated per schoolId."
+    },
+    "/semesters/{semesterId}": {
+      "schema": { "$ref": "#/entities/Semester" },
+      "description": "Ganjil & Genap semesters isolated per schoolId."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "SMP classes VII, VIII, IX isolated per schoolId."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Student roster isolated per schoolId."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/SubjectRecord" },
+      "description": "Subject catalog isolated per schoolId."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherRecord" },
+      "description": "Teacher assignments isolated per schoolId."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/AssessmentItem" },
+      "description": "Unlimited Ulangan & Tugas items isolated per schoolId."
+    },
+    "/scores/{scoreId}": {
+      "schema": { "$ref": "#/entities/StudentScoreSheet" },
+      "description": "Per-student subject score sheets isolated per schoolId."
+    },
+    "/gradeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/GradeSetting" },
+      "description": "Weight formula settings isolated per schoolId."
+    },
+    "/reportCards/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportCard" },
+      "description": "Student report card notes and attendance isolated per schoolId."
+    },
+    "/publicDashboards/{schoolId}": {
+      "schema": { "$ref": "#/entities/PublicDashboardSummary" },
+      "description": "Sanitized non-PII public overview counters readable via limited Anonymous Auth without exposing student/score records."
+    },
+    "/staffRegistry/{registryId}": {
+      "schema": { "$ref": "#/entities/StaffRegistryEntry" },
+      "description": "Admin-managed allowlist of registered Guru & Staf emails allowed to sign in as staff."
+    }
+  }
+}

@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #071636;
+    background-image:
+      radial-gradient(at 8% 10%, rgba(56, 189, 248, 0.36) 0px, transparent 48%),
+      radial-gradient(at 92% 12%, rgba(37, 99, 235, 0.48) 0px, transparent 48%),
+      radial-gradient(at 80% 85%, rgba(14, 165, 233, 0.38) 0px, transparent 50%),
+      radial-gradient(at 15% 88%, rgba(30, 58, 138, 0.65) 0px, transparent 50%),
+      linear-gradient(135deg, #06132e 0%, #0d2b66 38%, #1d4ed8 74%, #0284c7 100%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer utilities {
+  .glass-3d-light {
+    background: linear-gradient(155deg, rgba(15, 44, 98, 0.62) 0%, rgba(29, 78, 216, 0.34) 100%);
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(186, 230, 253, 0.35);
+    box-shadow:
+      0 14px 34px -12px rgba(2, 10, 32, 0.52),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 0 rgba(3, 12, 34, 0.35);
+  }
+
+  .glass-3d-dark {
+    background: linear-gradient(145deg, rgba(10, 28, 68, 0.82) 0%, rgba(23, 62, 138, 0.68) 55%, rgba(14, 116, 214, 0.56) 100%);
+    backdrop-filter: blur(24px) saturate(175%);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    border: 1px solid rgba(186, 230, 253, 0.32);
+    box-shadow:
+      0 22px 48px -14px rgba(2, 8, 26, 0.62),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 0 rgba(56, 189, 248, 0.28);
+  }
+
+  .glass-3d-tile {
+    background: linear-gradient(145deg, rgba(15, 42, 95, 0.85) 0%, rgba(37, 99, 235, 0.72) 100%);
+    border: 1px solid rgba(186, 230, 253, 0.42);
+    box-shadow:
+      0 8px 18px -6px rgba(2, 10, 30, 0.5),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -2px 4px 0 rgba(3, 12, 34, 0.35);
+  }
+
+  /* Embossed 3D Glass Effect — Deep Blue to Bright Blue Gradient + Transparent Frosted Glass */
+  .embossed-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(9, 30, 74, 0.64) 0%,
+      rgba(29, 78, 216, 0.38) 56%,
+      rgba(56, 189, 248, 0.24) 100%
+    );
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    border: 1px solid rgba(186, 230, 253, 0.36);
+    box-shadow:
+      -8px -8px 22px rgba(96, 165, 250, 0.14),
+      12px 14px 32px rgba(2, 8, 28, 0.55),
+      inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.34),
+      inset -2px -2px 6px rgba(3, 12, 34, 0.42);
+  }
+
+  .embossed-card {
+    background: linear-gradient(
+      145deg,
+      rgba(11, 35, 84, 0.60) 0%,
+      rgba(30, 64, 175, 0.34) 58%,
+      rgba(56, 189, 248, 0.20) 100%
+    );
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(186, 230, 253, 0.34);
+    box-shadow:
+      -6px -6px 16px rgba(96, 165, 250, 0.12),
+      8px 10px 24px rgba(2, 8, 28, 0.48),
+      inset 1px 1px 2.5px rgba(255, 255, 255, 0.32),
+      inset -1.5px -1.5px 4px rgba(3, 12, 34, 0.36);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .embossed-card:hover {
+    background: linear-gradient(
+      145deg,
+      rgba(15, 46, 108, 0.66) 0%,
+      rgba(37, 99, 235, 0.42) 58%,
+      rgba(56, 189, 248, 0.28) 100%
+    );
+    border-color: rgba(125, 211, 252, 0.56);
+    box-shadow:
+      -8px -8px 20px rgba(125, 211, 252, 0.18),
+      12px 14px 28px rgba(2, 8, 28, 0.56),
+      inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.42),
+      inset -1.5px -1.5px 4px rgba(3, 12, 34, 0.38);
+  }
+
+  .embossed-sidebar {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 20, 52, 0.80) 0%,
+      rgba(18, 56, 132, 0.62) 56%,
+      rgba(14, 116, 214, 0.42) 100%
+    );
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    border-right: 1px solid rgba(186, 230, 253, 0.28);
+    box-shadow:
+      8px 0 30px rgba(2, 8, 28, 0.45),
+      inset -1px 0 0 rgba(186, 230, 253, 0.22),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.22);
+  }
+
+  .embossed-topbar {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 26, 66, 0.78) 0%,
+      rgba(29, 78, 216, 0.52) 58%,
+      rgba(14, 165, 233, 0.38) 100%
+    );
+    backdrop-filter: blur(24px) saturate(185%);
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    border-bottom: 1px solid rgba(186, 230, 253, 0.28);
+    box-shadow:
+      0 8px 24px rgba(2, 8, 28, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 rgba(3, 12, 34, 0.28);
+  }
+
+  .embossed-raised {
+    background: linear-gradient(
+      145deg,
+      rgba(56, 189, 248, 0.38) 0%,
+      rgba(37, 99, 235, 0.54) 100%
+    );
+    backdrop-filter: blur(18px) saturate(175%);
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
+    border: 1px solid rgba(186, 230, 253, 0.52);
+    box-shadow:
+      -4px -4px 12px rgba(125, 211, 252, 0.22),
+      5px 6px 16px rgba(2, 8, 28, 0.45),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.50),
+      inset -1px -1px 2px rgba(3, 12, 34, 0.32);
+  }
+
+  .embossed-well {
+    background: rgba(4, 16, 44, 0.44);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    box-shadow:
+      inset 4px 4px 10px rgba(2, 8, 24, 0.65),
+      inset -3px -3px 8px rgba(96, 165, 250, 0.16);
+  }
+
+  .embossed-btn {
+    background: linear-gradient(
+      145deg,
+      rgba(56, 189, 248, 0.36) 0%,
+      rgba(29, 78, 216, 0.56) 100%
+    );
+    backdrop-filter: blur(16px) saturate(175%);
+    -webkit-backdrop-filter: blur(16px) saturate(175%);
+    border: 1px solid rgba(186, 230, 253, 0.48);
+    box-shadow:
+      -4px -4px 10px rgba(125, 211, 252, 0.18),
+      5px 6px 14px rgba(2, 8, 28, 0.45),
+      inset 1px 1px 1.5px rgba(255, 255, 255, 0.50);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .embossed-btn:hover {
+    background: linear-gradient(
+      145deg,
+      rgba(56, 189, 248, 0.48) 0%,
+      rgba(37, 99, 235, 0.68) 100%
+    );
+    box-shadow:
+      -5px -5px 14px rgba(125, 211, 252, 0.28),
+      6px 8px 18px rgba(2, 8, 28, 0.52),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.62);
+  }
+
+  .embossed-btn:active {
+    transform: scale(0.985);
+    box-shadow:
+      inset 3px 3px 8px rgba(2, 8, 24, 0.62),
+      inset -2px -2px 6px rgba(125, 211, 252, 0.22);
+  }
+
+  /* Orange Glassmorphism 3D — Glossy, Warm Glow & Frosted Glass Transparency */
+  .orange-glass-surface {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 36%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(142deg, rgba(124, 45, 18, 0.72) 0%, rgba(234, 88, 12, 0.50) 52%, rgba(251, 146, 60, 0.34) 100%);
+    backdrop-filter: blur(26px) saturate(195%);
+    -webkit-backdrop-filter: blur(26px) saturate(195%);
+    border: 1px solid rgba(254, 215, 170, 0.46);
+    box-shadow:
+      0 0 32px rgba(249, 115, 22, 0.28),
+      -6px -6px 20px rgba(251, 146, 60, 0.18),
+      12px 16px 36px rgba(67, 20, 7, 0.52),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.50),
+      inset 1.5px 1.5px 4px rgba(255, 237, 213, 0.28),
+      inset -2px -3px 8px rgba(67, 20, 7, 0.46);
+  }
+
+  .orange-glass-card {
+    background-image:
+      linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 48%),
+      linear-gradient(145deg, rgba(124, 45, 18, 0.64) 0%, rgba(217, 78, 14, 0.44) 56%, rgba(251, 146, 60, 0.28) 100%);
+    backdrop-filter: blur(22px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid rgba(254, 215, 170, 0.42);
+    box-shadow:
+      0 0 22px rgba(249, 115, 22, 0.22),
+      -5px -5px 16px rgba(251, 146, 60, 0.14),
+      8px 12px 26px rgba(67, 20, 7, 0.46),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.46),
+      inset -1.5px -2px 5px rgba(67, 20, 7, 0.38);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-image 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .orange-glass-card:hover {
+    background-image:
+      linear-gradient(165deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.02) 52%),
+      linear-gradient(145deg, rgba(154, 52, 18, 0.70) 0%, rgba(234, 88, 12, 0.54) 56%, rgba(253, 186, 116, 0.36) 100%);
+    border-color: rgba(255, 237, 213, 0.68);
+    box-shadow:
+      0 0 30px rgba(249, 115, 22, 0.38),
+      -6px -6px 18px rgba(253, 186, 116, 0.22),
+      12px 14px 30px rgba(67, 20, 7, 0.54),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.58),
+      inset -1.5px -2px 5px rgba(67, 20, 7, 0.40);
+  }
+
+  .orange-glass-raised {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 44%, rgba(255, 255, 255, 0) 65%),
+      linear-gradient(140deg, rgba(251, 146, 60, 0.62) 0%, rgba(234, 88, 12, 0.74) 55%, rgba(154, 52, 18, 0.78) 100%);
+    backdrop-filter: blur(20px) saturate(195%);
+    -webkit-backdrop-filter: blur(20px) saturate(195%);
+    border: 1px solid rgba(255, 237, 213, 0.68);
+    box-shadow:
+      0 0 26px rgba(249, 115, 22, 0.45),
+      -4px -4px 14px rgba(253, 186, 116, 0.28),
+      6px 8px 18px rgba(67, 20, 7, 0.48),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.68),
+      inset -1px -1.5px 3px rgba(67, 20, 7, 0.34);
+  }
+
+  .orange-glass-well {
+    background: rgba(67, 20, 7, 0.48);
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid rgba(254, 215, 170, 0.28);
+    box-shadow:
+      inset 4px 4px 10px rgba(40, 10, 3, 0.64),
+      inset -2px -2px 8px rgba(251, 146, 60, 0.20),
+      0 0 14px rgba(249, 115, 22, 0.12);
+  }
+
+  .orange-glass-btn {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0) 65%),
+      linear-gradient(142deg, rgba(251, 146, 60, 0.56) 0%, rgba(234, 88, 12, 0.72) 55%, rgba(154, 52, 18, 0.76) 100%);
+    backdrop-filter: blur(18px) saturate(195%);
+    -webkit-backdrop-filter: blur(18px) saturate(195%);
+    border: 1px solid rgba(255, 237, 213, 0.64);
+    box-shadow:
+      0 0 20px rgba(249, 115, 22, 0.36),
+      -3px -3px 10px rgba(253, 186, 116, 0.22),
+      5px 7px 16px rgba(67, 20, 7, 0.46),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.66);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background-image 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .orange-glass-btn:hover {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.10) 48%, rgba(255, 255, 255, 0) 68%),
+      linear-gradient(142deg, rgba(253, 186, 116, 0.66) 0%, rgba(249, 115, 22, 0.78) 55%, rgba(194, 65, 12, 0.80) 100%);
+    box-shadow:
+      0 0 28px rgba(249, 115, 22, 0.56),
+      -4px -4px 14px rgba(253, 186, 116, 0.32),
+      6px 9px 20px rgba(67, 20, 7, 0.54),
+      inset 0 1.5px 2.5px rgba(255, 255, 255, 0.76);
+  }
+
+  .orange-glass-btn:active {
+    transform: scale(0.985);
+    box-shadow:
+      inset 3px 3px 8px rgba(45, 12, 4, 0.64),
+      inset -2px -2px 6px rgba(253, 186, 116, 0.24);
+  }
+}
+
+/* Print styles for Kurikulum Merdeka Official Rapor */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .page-break {
+    page-break-after: always;
+  }
+}

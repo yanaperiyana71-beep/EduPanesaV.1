@@ -1,0 +1,6 @@
+{
+  "name": "EduMerdeka LMS - Platform Materi Ajar & Kuis Interaktif",
+  "description": "LMS Kurikulum Merdeka untuk guru & siswa dengan 11 mata pelajaran, materi berbasis TP (video, gambar, Google Drive), kuis real-time, gamifikasi, dan pelaporan nilai otomatis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
